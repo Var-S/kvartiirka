@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квартирка — мониторинг квартир</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand"><span class="mark" aria-hidden="true">К</span> Квартирка</div><span id="monitor" class="badge">Загрузка…</span></header>
+<section class="hero"><h1>Поиск квартир</h1><p>Задайте параметры, и новые подходящие объявления будут приходить в Telegram.</p></section>
+<div class="layout">
+<form class="panel" id="settings">
+<h2>Параметры поиска</h2>
+<div class="fields">
+<label>Сделка<select name="deal"><option value="sale">Покупка</option><option value="rent">Аренда</option></select></label>
+<label>Комнат<select name="rooms"><option value="">Любое число</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Город<input name="city" placeholder="Ростов-на-Дону"></label>
+<label>Район<input name="district" placeholder="Например, Кировский"></label>
+<label>Цена от, ₽<input name="price_min" type="number" min="0" placeholder="0"></label>
+<label>Цена до, ₽<input name="price_max" type="number" min="0" placeholder="Без ограничения"></label>
+<label>Площадь от, м²<input name="area_min" type="number" step="any" min="0" placeholder="Без ограничения"></label>
+</div>
+<div class="checks">
+<label><input type="checkbox" name="skip_first"> Этаж выше первого</label>
+<label><input type="checkbox" name="owner_only"> Только от собственников по данным источника</label>
+<label><input type="checkbox" name="hide_suspicious"> Скрывать объявления без цены или адреса и отмеченные источником</label>
+</div>
+<hr>
+<h2>Источники</h2>
+<label>Ссылки на ленты (XML YRL или JSON)<textarea name="sources" rows="3" placeholder="Одна ссылка на строку"></textarea></label>
+<p class="hint">При первом чтении лента запоминает текущие объявления. Уведомления приходят о следующих подходящих публикациях.</p>
+<ul id="feeds" class="feeds"></ul>
+<div class="actions"><button type="submit">Сохранить</button><button type="button" class="secondary" id="check">Проверить сейчас</button></div>
+<label class="toggle"><input type="checkbox" name="enabled"> Отслеживать объявления для поиска в панели</label>
+<p id="feedback" role="status"></p>
+</form>
+<aside>
+<section class="panel"><h2>Telegram</h2><p id="tg"></p><button type="button" class="secondary" id="pair">Подключить Telegram</button><div id="pair-info"></div></section>
+<section class="panel"><h2>Новые совпадения</h2><div id="matches"></div></section>
+</aside>
+</div>
+</main>
+</body></html>

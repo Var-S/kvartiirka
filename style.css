@@ -1,0 +1,23 @@
+﻿:root{font-family:Inter,system-ui,sans-serif;color:#182c27;background:#eef3ef;font-size:16px}
+*{box-sizing:border-box}body{margin:0}.shell{max-width:1160px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:24px;border-bottom:1px solid #d9e3db}
+.brand{font-size:1.1rem;font-weight:800;display:flex;gap:10px;align-items:center}
+.mark{background:#153f33;color:#fff;display:grid;place-items:center;width:38px;height:38px;border-radius:12px}
+.badge{background:#dbe9de;padding:8px 13px;border-radius:100px;font-size:.9rem}
+.hero{padding:35px 0 27px}h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.06em;margin:0}
+p{line-height:1.5;color:#435b51}.hero p{margin:8px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{border:1px solid #dce5de;border-radius:20px;padding:25px;background:#fff}aside{display:grid;gap:20px}
+h2{margin:0 0 17px;font-size:1.25rem;letter-spacing:-.02em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:.91rem;font-weight:600;display:block}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;background:#f7faf8;border:1px solid #ccd9d0;border-radius:9px;margin-top:6px;padding:10px;color:inherit;font:inherit;font-weight:400}
+textarea{resize:vertical}.checks{display:grid;gap:10px;margin:18px 0}.checks label,.toggle{display:flex;align-items:flex-start;gap:9px}input[type=checkbox]{accent-color:#1a5d47}
+hr{border:0;border-top:1px solid #e0e8e2;margin:25px 0}.hint,.feeds{font-size:.9rem}.feeds{padding-left:20px;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.toggle{margin-top:15px}
+button,.button{display:inline-block;background:#1b5945;color:white;border:1px solid transparent;border-radius:9px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.secondary{background:#edf5ef;color:#194d3b;border-color:#d7e7da}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #258763;outline-offset:3px}a{color:#175747;overflow-wrap:anywhere}
+#feedback:empty,#pair-info:empty{display:none}.match{padding:14px 0;border-top:1px solid #e0e8e2}.match a{font-weight:700}.match p{margin:4px 0;font-size:.92rem}.match small{color:#486356}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.shell{padding:16px}.panel{padding:18px}}
+@media(max-width:390px){.fields{grid-template-columns:1fr}}
+[hidden]{display:none!important}

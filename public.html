@@ -1,0 +1,63 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квартирка — поиск квартир</title>
+<link rel="stylesheet" href="/public.css">
+<script src="/public.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <a class="brand" href="/"><span class="brandmark" aria-hidden="true">К</span>Квартирка</a>
+  <a class="telegram-link" href="https://t.me/AvitoFastFinderBot">Бот в Telegram</a>
+</header>
+<main>
+  <section class="hero" aria-labelledby="intro">
+    <div class="hero-copy">
+      <h1 id="intro">Квартира<br> по вашим <em>правилам</em></h1>
+      <p>Задайте параметры один раз. Подходящие новые объявления будут приходить в личный чат Telegram.</p>
+    </div>
+    <div class="facade" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+  <div class="layout">
+    <form class="panel search" id="search">
+      <h2>Параметры поиска</h2>
+      <div class="fields">
+<label>Сделка<select name="deal"><option value="rent">Аренда</option><option value="sale">Покупка</option></select></label>
+<label>Комнат<select name="rooms"><option value="">Любое число</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Город<select name="city" required><option value="">Загрузка городов…</option></select></label>
+<label>Район<input name="district" maxlength="120" placeholder="Например, Кировский"></label>
+<label>Цена от, ₽<input name="price_min" type="number" min="0" placeholder="0"></label>
+<label>Цена до, ₽<input name="price_max" type="number" min="0" placeholder="Без ограничения"></label>
+<label>Площадь от, м²<input name="area_min" type="number" step="any" min="0" placeholder="Без ограничения"></label>
+</div>
+<div class="checks">
+<label><input type="checkbox" name="skip_first"> Этаж выше первого</label>
+<label><input type="checkbox" name="owner_only"> Только от собственников по данным источника</label>
+<label><input type="checkbox" name="hide_suspicious"> Скрывать объявления без цены или адреса и отмеченные источником</label>
+</div>
+      <div class="actions">
+        <button type="submit" disabled>Подготовить поиск</button>
+        <a class="button secondary" id="open-bot" hidden>Открыть Telegram</a>
+      </div>
+      <p id="feedback" role="status"></p>
+    </form>
+    <aside class="sidebar">
+      <section class="panel telegram-panel">
+        <h2>Как включить уведомления</h2>
+        <ol><li>Подготовьте поиск на сайте.</li><li>Откройте ссылку в Telegram и нажмите «Запустить».</li></ol>
+        <p>Проверить условия можно командой <code>/status</code>, приостановить поиск — командой <code>/pause</code>.</p>
+      </section>
+      <section class="coverage">
+        <h2>Источники поиска</h2>
+        <ul><li>ЦИАН</li><li>Авито</li><li>Домклик</li><li>Яндекс Недвижимость</li><li>БезПосредников</li></ul>
+        <p>ЦИАН — аренда и покупка в городах-миллионниках. Остальные встроенные источники — аренда в Ростове-на-Дону.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+</div>
+</body>
+</html>
